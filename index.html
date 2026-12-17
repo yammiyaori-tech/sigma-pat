@@ -123,7 +123,7 @@ async function replaceAll(D){
 async function createBase(){DB={ing:{},rec:{},par:{tva:5.5,marge:70,jours:90}};sha=null;
  try{await write('Création de la base'+who());state='';toast('Base créée')}catch(e){toast('Échec : '+errMsg(e),1)}draw()}
 /* ---------- coffre : token chiffré (AES-GCM), ouvert par le code d'équipe ---------- */
-const COFFRE=''; /* ligne à remplacer par celle donnée par « Créer un code d'équipe » */
+const COFFRE='Gw2Cmq+Js9k8eoS5sLWWGFE8ApynShZUAtxmcDonxt/1RsktjTfreO9kpFvNeOckUQqxZNPsSXyCxiM1y/VNMjzEYfZs6R9Oh4tryjEHc2ZmKTxv6FeXhBRf96xPxXIeWNlQ2Fxu5E+nRgnx+EL2BeXL7SjDLEi9LdaIJDX4aHGJ1sDxjnxiBjY=';
 const normCode=x=>x.toLowerCase().replace(/[^a-z0-9]/g,'');
 const cle=async(code,sel)=>crypto.subtle.deriveKey({name:'PBKDF2',salt:sel,iterations:600000,hash:'SHA-256'},
  await crypto.subtle.importKey('raw',new TextEncoder().encode(normCode(code)),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);

@@ -37,6 +37,7 @@ td input{height:32px;width:90px}.r{text-align:right;white-space:nowrap}
 a{color:var(--r)}.back{border:0;background:none;cursor:pointer;font:700 12px var(--f);text-transform:uppercase;color:var(--g5);margin-bottom:10px}
 @media(max-width:900px){input,select{font-size:16px}}
 </style></head><body><div id="app"></div><div id="toast"></div>
+<script src="coffre.js"></script>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isNaN(n)?0:n};
@@ -123,7 +124,7 @@ async function replaceAll(D){
 async function createBase(){DB={ing:{},rec:{},par:{tva:5.5,marge:70,jours:90}};sha=null;
  try{await write('Création de la base'+who());state='';toast('Base créée')}catch(e){toast('Échec : '+errMsg(e),1)}draw()}
 /* ---------- coffre : token chiffré (AES-GCM), ouvert par le code d'équipe ---------- */
-const COFFRE='Gw2Cmq+Js9k8eoS5sLWWGFE8ApynShZUAtxmcDonxt/1RsktjTfreO9kpFvNeOckUQqxZNPsSXyCxiM1y/VNMjzEYfZs6R9Oh4tryjEHc2ZmKTxv6FeXhBRf96xPxXIeWNlQ2Fxu5E+nRgnx+EL2BeXL7SjDLEi9LdaIJDX4aHGJ1sDxjnxiBjY=';
+const COFFRE=window.COFFRE||''; /* rempli par coffre.js */
 const normCode=x=>x.toLowerCase().replace(/[^a-z0-9]/g,'');
 const cle=async(code,sel)=>crypto.subtle.deriveKey({name:'PBKDF2',salt:sel,iterations:600000,hash:'SHA-256'},
  await crypto.subtle.importKey('raw',new TextEncoder().encode(normCode(code)),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
@@ -135,7 +136,7 @@ async function creerCoffre(){const A='abcdefghjkmnpqrstuvwxyz23456789',R=crypto.
  const sel=R(new Uint8Array(16)),iv=R(new Uint8Array(12)),
   x=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await cle(code,sel),new TextEncoder().encode(cfg.token)));
  prompt('1) NOTEZ ce code d’équipe (il ne sera plus affiché) :',code.match(/.{4}/g).join('-'));
- prompt('2) Copiez cette ligne et remplacez la ligne const COFFRE dans index.html :',"const COFFRE='"+btoa(String.fromCharCode(...sel,...iv,...x))+"';")}
+ prompt('2) Copiez cette ligne et mettez-la dans coffre.js (à la place de l’ancienne) :',"window.COFFRE='"+btoa(String.fromCharCode(...sel,...iv,...x))+"';")}
 async function connect(){const v=id=>$('#'+id).value.trim(),old=cfg;
  const c={owner:v('go'),repo:v('gr'),branch:v('gb')||'main',path:v('gp').replace(/^\/+/,''),token:v('gt'),who:v('gw')};
  if(!c.owner||!c.repo||!c.path||!c.token)return toast('Compte, dépôt, fichier et token sont obligatoires',1);

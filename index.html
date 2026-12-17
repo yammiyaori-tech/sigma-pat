@@ -82,7 +82,7 @@ function fromCSV(t){const D={ing:{},rec:{},par:{tva:5.5,marge:70,jours:90}},rows
  if(!rows.some(o=>o.type=='PAR'&&o.id=='marge')&&D.par.coef>1)D.par.marge=Math.round((1/(1+D.par.tva/100)-1/D.par.coef)*1000)/10;delete D.par.coef;
  return D}
 /* ---------- synchronisation GitHub ---------- */
-const DEF={owner:'',repo:'',branch:'main',path:'data/base-couts-patisserie.csv'}; /* valeurs proposées à la première connexion */
+const DEF={owner:'yammiyaori-tech',repo:'sigma-donnees',branch:'main',path:'data/base.csv'}; /* valeurs proposées à la première connexion */
 const CFGK='cp_gh';
 let cfg=null,sha=null,etag=null,online=true,state='',pending=0,busy=Promise.resolve(),ok=true,dip=null;
 try{cfg=JSON.parse(localStorage.getItem(CFGK)||'null')}catch{}

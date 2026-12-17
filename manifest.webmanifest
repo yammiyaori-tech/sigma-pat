@@ -1,7 +1,7 @@
 {
-  "name": "CostPâtiss – Intermarché Cestas",
-  "short_name": "CostPâtiss",
-  "description": "Prix de revient pâtisserie & boulangerie – base partagée",
+  "name": "SigmaPat – Intermarché Cestas",
+  "short_name": "Sigma",
+  "description": "Prix de revient pâtisserie & boulangerie",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
